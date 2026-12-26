@@ -1,50 +1,14 @@
-const { app, BrowserWindow, ipcMain } = require('electron');
-const { exec } = require('child_process');
-const path = require('path');
-
-let mainWindow;
-let widgetWindow;
-
-function createMainWindow() {
-  mainWindow = new BrowserWindow({
-    width: 1280,
-    height: 800,
-    backgroundColor: '#050608',
-    webPreferences: {
-      nodeIntegration: true,
-      contextIsolation: false
-    }
-  });
-  mainWindow.loadFile('index.html');
+{
+  "name": "Zulito Store",
+  "short_name": "Zulito",
+  "description": "Wallpapers animados para Windows 10 e 11",
+  "lang": "pt-PT",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b1430",
+  "theme_color": "#1b1430",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
 }
-
-// Aplica automaticamente uma imagem local como wallpaper do Windows
-ipcMain.on('set-wallpaper', (event, imagePath) => {
-  const script = `
-    Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public class W { [DllImport("user32.dll", CharSet=CharSet.Auto)] public static extern int SystemParametersInfo(int uAction, int uParam, string lpvParam, int fuWinIni); }';
-    [W]::SystemParametersInfo(0x0014, 0, '${imagePath.replace(/'/g, "''")}', 0x0001 -bor 0x0002);
-  `;
-  exec(`powershell -NoProfile -Command "${script.replace(/\n/g, ' ')}"`);
-});
-
-// Abre um widget flutuante transparente
-ipcMain.on('toggle-widget', () => {
-  if (widgetWindow) {
-    widgetWindow.close();
-    widgetWindow = null;
-    return;
-  }
-  widgetWindow = new BrowserWindow({
-    width: 280,
-    height: 120,
-    transparent: true,
-    frame: false,
-    skipTaskbar: true,
-    alwaysOnTop: false,
-    resizable: false,
-    webPreferences: { nodeIntegration: true, contextIsolation: false }
-  });
-  widgetWindow.loadFile('widget.html');
-});
-
-app.whenReady().then(createMainWindow);
