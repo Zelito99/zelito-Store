@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7c5cff" />
   <title>Zelito Store | Wallpapers</title>
+  <link rel="manifest" href="manifest.json" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -26,6 +28,7 @@
     .logo { font-size: 1.8rem; font-weight: 800; letter-spacing: 0.5px; }
     .logo span { color: #7c5cff; }
     .tagline { color: #9aa3b2; font-size: 0.95rem; margin-top: 4px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .filters { display: flex; gap: 8px; flex-wrap: wrap; }
     .filters button {
       background: #151923;
@@ -41,6 +44,17 @@
       background: #7c5cff;
       border-color: #7c5cff;
       color: #fff;
+    }
+    #installBtn {
+      display: none;
+      background: #22c55e;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
     }
     .grid {
       max-width: 1100px;
@@ -104,11 +118,14 @@
       <div class="logo">Zelito<span>Store</span></div>
       <div class="tagline">Wallpapers minimalistas em 4K &amp; OLED para PC e telemóvel</div>
     </div>
-    <div class="filters">
-      <button class="active" onclick="filterCards('all', this)">Todos</button>
-      <button onclick="filterCards('mobile', this)">Mobile</button>
-      <button onclick="filterCards('desktop', this)">Desktop</button>
-      <button onclick="filterCards('oled', this)">OLED</button>
+    <div class="actions">
+      <div class="filters">
+        <button class="active" onclick="filterCards('all', this)">Todos</button>
+        <button onclick="filterCards('mobile', this)">Mobile</button>
+        <button onclick="filterCards('desktop', this)">Desktop</button>
+        <button onclick="filterCards('oled', this)">OLED</button>
+      </div>
+      <button id="installBtn">💻 Instalar App PC</button>
     </div>
   </header>
 
@@ -120,7 +137,7 @@
         <div class="meta">Desktop • OLED • 3840×2160</div>
         <div class="bottom">
           <span class="price">2,99 €</span>
-          <a class="buy-btn" href="#" target="_blank">Comprar</a>
+          <a class="buy-btn" href="#" target="_blank" rel="noopener">Comprar</a>
         </div>
       </div>
     </article>
@@ -132,7 +149,7 @@
         <div class="meta">Mobile • OLED • 4K</div>
         <div class="bottom">
           <span class="price">1,99 €</span>
-          <a class="buy-btn" href="#" target="_blank">Comprar</a>
+          <a class="buy-btn" href="#" target="_blank" rel="noopener">Comprar</a>
         </div>
       </div>
     </article>
@@ -144,7 +161,7 @@
         <div class="meta">Desktop • 3840×2160</div>
         <div class="bottom">
           <span class="price">2,99 €</span>
-          <a class="buy-btn" href="#" target="_blank">Comprar</a>
+          <a class="buy-btn" href="#" target="_blank" rel="noopener">Comprar</a>
         </div>
       </div>
     </article>
@@ -161,6 +178,27 @@
         card.style.display = (category === 'all' || cats.includes(category)) ? 'flex' : 'none';
       });
     }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'inline-block';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') installBtn.style.display = 'none';
+      deferredPrompt = null;
+    });
   </script>
 </body>
 </html>
