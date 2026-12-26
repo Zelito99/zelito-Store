@@ -1,20 +1,50 @@
-{
-  "name": "Zelito Store - Wallpapers & Setup Windows",
-  "short_name": "Zelito Store",
-  "description": "Painel de wallpapers 4K, ícones e setups para Windows 10 e 11",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#07080b",
-  "theme_color": "#0b0c10",
-  "orientation": "any",
-  "icons": [
-    {
-      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%237c5cff'/><text x='50%25' y='54%25' font-family='Arial,sans-serif' font-size='280' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle'>Z</text></svg>",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+const { app, BrowserWindow, ipcMain } = require('electron');
+const { exec } = require('child_process');
+const path = require('path');
+
+let mainWindow;
+let widgetWindow;
+
+function createMainWindow() {
+  mainWindow = new BrowserWindow({
+    width: 1280,
+    height: 800,
+    backgroundColor: '#050608',
+    webPreferences: {
+      nodeIntegration: true,
+      contextIsolation: false
     }
-  ]
+  });
+  mainWindow.loadFile('index.html');
 }
 
+// Aplica automaticamente uma imagem local como wallpaper do Windows
+ipcMain.on('set-wallpaper', (event, imagePath) => {
+  const script = `
+    Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public class W { [DllImport("user32.dll", CharSet=CharSet.Auto)] public static extern int SystemParametersInfo(int uAction, int uParam, string lpvParam, int fuWinIni); }';
+    [W]::SystemParametersInfo(0x0014, 0, '${imagePath.replace(/'/g, "''")}', 0x0001 -bor 0x0002);
+  `;
+  exec(`powershell -NoProfile -Command "${script.replace(/\n/g, ' ')}"`);
+});
+
+// Abre um widget flutuante transparente
+ipcMain.on('toggle-widget', () => {
+  if (widgetWindow) {
+    widgetWindow.close();
+    widgetWindow = null;
+    return;
+  }
+  widgetWindow = new BrowserWindow({
+    width: 280,
+    height: 120,
+    transparent: true,
+    frame: false,
+    skipTaskbar: true,
+    alwaysOnTop: false,
+    resizable: false,
+    webPreferences: { nodeIntegration: true, contextIsolation: false }
+  });
+  widgetWindow.loadFile('widget.html');
+});
+
+app.whenReady().then(createMainWindow);
