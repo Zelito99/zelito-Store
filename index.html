@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zelito Store | Wallpapers</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0b0d12;
+      color: #f4f6fb;
+      padding: 24px 16px 60px;
+    }
+    header {
+      max-width: 1100px;
+      margin: 0 auto 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid #1f2430;
+      padding-bottom: 20px;
+    }
+    .logo { font-size: 1.8rem; font-weight: 800; letter-spacing: 0.5px; }
+    .logo span { color: #7c5cff; }
+    .tagline { color: #9aa3b2; font-size: 0.95rem; margin-top: 4px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filters button {
+      background: #151923;
+      color: #cfd6e4;
+      border: 1px solid #262c3a;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .filters button.active, .filters button:hover {
+      background: #7c5cff;
+      border-color: #7c5cff;
+      color: #fff;
+    }
+    .grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #131720;
+      border: 1px solid #1f2430;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #1d2233, #2d1f4f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8b95a8;
+      font-size: 0.9rem;
+      object-fit: cover;
+    }
+    .info { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .info h3 { font-size: 1.05rem; }
+    .meta { color: #9aa3b2; font-size: 0.85rem; }
+    .bottom {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .price { font-weight: 700; font-size: 1.05rem; color: #a78bfa; }
+    .buy-btn {
+      background: #7c5cff;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .buy-btn:hover { background: #6a48f5; }
+    footer {
+      max-width: 1100px;
+      margin: 48px auto 0;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="logo">Zelito<span>Store</span></div>
+      <div class="tagline">Wallpapers minimalistas em 4K &amp; OLED para PC e telemóvel</div>
+    </div>
+    <div class="filters">
+      <button class="active" onclick="filterCards('all', this)">Todos</button>
+      <button onclick="filterCards('mobile', this)">Mobile</button>
+      <button onclick="filterCards('desktop', this)">Desktop</button>
+      <button onclick="filterCards('oled', this)">OLED</button>
+    </div>
+  </header>
+
+  <main class="grid" id="grid">
+    <article class="card" data-category="oled desktop">
+      <div class="thumb">Pré-visualização 1</div>
+      <div class="info">
+        <h3>Neon Dark 4K</h3>
+        <div class="meta">Desktop • OLED • 3840×2160</div>
+        <div class="bottom">
+          <span class="price">2,99 €</span>
+          <a class="buy-btn" href="#" target="_blank">Comprar</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-category="mobile oled">
+      <div class="thumb">Pré-visualização 2</div>
+      <div class="info">
+        <h3>Midnight Minimal</h3>
+        <div class="meta">Mobile • OLED • 4K</div>
+        <div class="bottom">
+          <span class="price">1,99 €</span>
+          <a class="buy-btn" href="#" target="_blank">Comprar</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-category="desktop">
+      <div class="thumb">Pré-visualização 3</div>
+      <div class="info">
+        <h3>Abstract Purple</h3>
+        <div class="meta">Desktop • 3840×2160</div>
+        <div class="bottom">
+          <span class="price">2,99 €</span>
+          <a class="buy-btn" href="#" target="_blank">Comprar</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>© 2026 Zelito Store. Todos os direitos reservados.</footer>
+
+  <script>
+    function filterCards(category, btn) {
+      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(card => {
+        const cats = card.dataset.category;
+        card.style.display = (category === 'all' || cats.includes(category)) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
