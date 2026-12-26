@@ -3,202 +3,638 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#7c5cff" />
-  <title>Zelito Store | Wallpapers</title>
+  <meta name="theme-color" content="#0b0c10" />
+  <title>Zelito Store | Wallpapers &amp; Setup Windows</title>
   <link rel="manifest" href="manifest.json" />
   <style>
+    :root {
+      --bg: #07080b;
+      --surface: #111318;
+      --surface-2: #171a21;
+      --border: #232732;
+      --text: #f3f4f6;
+      --muted: #8b93a6;
+      --accent: #7c5cff;
+      --accent-soft: rgba(124, 92, 255, 0.16);
+      --vip: #f59e0b;
+      --vip-soft: rgba(245, 158, 11, 0.16);
+      --green: #22c55e;
+      --radius: 14px;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0b0d12;
-      color: #f4f6fb;
-      padding: 24px 16px 60px;
-    }
-    header {
-      max-width: 1100px;
-      margin: 0 auto 32px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      border-bottom: 1px solid #1f2430;
-      padding-bottom: 20px;
-    }
-    .logo { font-size: 1.8rem; font-weight: 800; letter-spacing: 0.5px; }
-    .logo span { color: #7c5cff; }
-    .tagline { color: #9aa3b2; font-size: 0.95rem; margin-top: 4px; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-    .filters button {
-      background: #151923;
-      color: #cfd6e4;
-      border: 1px solid #262c3a;
-      padding: 8px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-    .filters button.active, .filters button:hover {
-      background: #7c5cff;
-      border-color: #7c5cff;
-      color: #fff;
-    }
-    #installBtn {
-      display: none;
-      background: #22c55e;
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.85rem;
-    }
-    .grid {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: #131720;
-      border: 1px solid #1f2430;
-      border-radius: 14px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
-    .thumb {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: linear-gradient(135deg, #1d2233, #2d1f4f);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #8b95a8;
-      font-size: 0.9rem;
-      object-fit: cover;
-    }
-    .info { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .info h3 { font-size: 1.05rem; }
-    .meta { color: #9aa3b2; font-size: 0.85rem; }
-    .bottom {
-      margin-top: auto;
-      padding-top: 10px;
+
+    /* TOPBAR */
+    .topbar {
+      height: 62px;
+      padding: 0 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
     }
-    .price { font-weight: 700; font-size: 1.05rem; color: #a78bfa; }
-    .buy-btn {
-      background: #7c5cff;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+    .brand-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c5cff, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
       color: #fff;
-      text-decoration: none;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .nav button {
+      background: transparent;
+      color: var(--muted);
+      border: none;
       padding: 8px 14px;
-      border-radius: 8px;
+      border-radius: 999px;
+      font-size: 0.88rem;
       font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.18s;
+    }
+    .nav button:hover { color: var(--text); background: var(--surface-2); }
+    .nav button.active { background: #fff; color: #090a0f; }
+
+    #installBtn {
+      display: none;
+      background: var(--green);
+      color: #052e16;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* MAIN 3-COLUMN LAYOUT */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 230px 1fr 310px;
+      overflow: hidden;
+    }
+
+    /* LEFT SIDEBAR */
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .filter-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .pill:hover { color: var(--text); }
+    .pill.active { background: #fff; color: #090a0f; border-color: #fff; }
+
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      text-align: left;
+      transition: 0.15s;
+    }
+    .cat-item:hover { background: var(--surface-2); color: var(--text); }
+    .cat-item.active { background: var(--accent-soft); color: #fff; font-weight: 600; }
+    .cat-count { font-size: 0.76rem; opacity: 0.75; }
+
+    .color-dots {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .dot.active { border-color: #fff; transform: scale(1.12); }
+
+    /* CENTER GALLERY */
+    .center {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .center-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .center-header h1 { font-size: 1.55rem; font-weight: 800; }
+    .center-header p { font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .search-bar input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      width: 220px;
+      outline: none;
+    }
+    .search-bar input:focus { border-color: var(--accent); }
+    .btn-ghost {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { background: var(--surface-2); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--border); }
+    .card.selected { border-color: #fff; }
+    .card-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: flex;
+      align-items: flex-end;
+      padding: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+    .badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+    }
+    .badge.vip { background: var(--vip); color: #111; }
+    .fav-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 0.9rem;
     }
-    .buy-btn:hover { background: #6a48f5; }
-    footer {
-      max-width: 1100px;
-      margin: 48px auto 0;
-      text-align: center;
-      color: #6b7280;
-      font-size: 0.85rem;
+    .fav-btn.active { color: #f43f5e; background: rgba(0, 0, 0, 0.8); }
+
+    /* RIGHT INSPECTOR PANEL */
+    .inspector {
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .monitor-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .monitor {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border: 4px solid #2b303c;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .monitor-screen {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: 0.25s;
+    }
+    .monitor-stand {
+      width: 54px;
+      height: 10px;
+      background: #2b303c;
+      border-radius: 0 0 6px 6px;
+      margin-top: -10px;
+    }
+    .monitor-tabs {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+      justify-content: center;
+    }
+    .monitor-tabs .pill { padding: 5px 10px; font-size: 0.78rem; }
+
+    .ins-title { font-size: 1.15rem; font-weight: 800; }
+    .ins-meta { font-size: 0.82rem; color: var(--muted); }
+    .status-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .tag.green { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+    .tag.vip { background: var(--vip-soft); color: #fbbf24; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #fff;
+      color: #090a0f;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary.vip { background: var(--vip); color: #111; }
+    .btn-secondary {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .control-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .switch-row small { display: block; color: var(--muted); font-size: 0.75rem; margin-top: 2px; }
+    .switch {
+      width: 38px;
+      height: 20px;
+      border-radius: 999px;
+      background: #2f3545;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      border: none;
+      transition: 0.2s;
+    }
+    .switch::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: 0.2s;
+    }
+    .switch.on { background: var(--accent); }
+    .switch.on::after { left: 21px; }
+
+    .slider-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .slider-row input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      body { height: auto; overflow: auto; }
+      .workspace { grid-template-columns: 1fr; overflow: visible; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+      .inspector { border-left: none; border-top: 1px solid var(--border); }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <div class="logo">Zelito<span>Store</span></div>
-      <div class="tagline">Wallpapers minimalistas em 4K &amp; OLED para PC e telemóvel</div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">Z</div>
+      <span>ZELITO STORE</span>
     </div>
-    <div class="actions">
-      <div class="filters">
-        <button class="active" onclick="filterCards('all', this)">Todos</button>
-        <button onclick="filterCards('mobile', this)">Mobile</button>
-        <button onclick="filterCards('desktop', this)">Desktop</button>
-        <button onclick="filterCards('oled', this)">OLED</button>
-      </div>
-      <button id="installBtn">💻 Instalar App PC</button>
-    </div>
+    <nav class="nav">
+      <button onclick="setNav(this, 'all')">Início</button>
+      <button class="active" onclick="setNav(this, 'all')">Explorar</button>
+      <button onclick="setNav(this, 'vip')">VIP</button>
+      <button onclick="setNav(this, 'free')">Grátis</button>
+      <button onclick="setNav(this, 'fav')">Favoritos</button>
+    </nav>
+    <button id="installBtn">💻 Instalar App PC</button>
   </header>
 
-  <main class="grid" id="grid">
-    <article class="card" data-category="oled desktop">
-      <div class="thumb">Pré-visualização 1</div>
-      <div class="info">
-        <h3>Neon Dark 4K</h3>
-        <div class="meta">Desktop • OLED • 3840×2160</div>
-        <div class="bottom">
-          <span class="price">2,99 €</span>
-          <a class="buy-btn" href="#" target="_blank" rel="noopener">Comprar</a>
+  <div class="workspace">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div>
+        <div class="filter-title">Tipo</div>
+        <div class="pill-group" id="typeFilters">
+          <button class="pill active" onclick="setFilter('type', 'all', this)">Todos</button>
+          <button class="pill" onclick="setFilter('type', 'video', this)">Vídeo</button>
+          <button class="pill" onclick="setFilter('type', 'image', this)">Imagem</button>
         </div>
       </div>
-    </article>
 
-    <article class="card" data-category="mobile oled">
-      <div class="thumb">Pré-visualização 2</div>
-      <div class="info">
-        <h3>Midnight Minimal</h3>
-        <div class="meta">Mobile • OLED • 4K</div>
-        <div class="bottom">
-          <span class="price">1,99 €</span>
-          <a class="buy-btn" href="#" target="_blank" rel="noopener">Comprar</a>
+      <div>
+        <div class="filter-title">Categorias</div>
+        <div class="cat-list" id="catFilters">
+          <button class="cat-item active" onclick="setFilter('cat', 'all', this)"><span>Todas</span><span class="cat-count" id="countAll">6</span></button>
+          <button class="cat-item" onclick="setFilter('cat', 'Anime', this)"><span>Anime</span><span class="cat-count">2</span></button>
+          <button class="cat-item" onclick="setFilter('cat', 'Jogos', this)"><span>Jogos</span><span class="cat-count">1</span></button>
+          <button class="cat-item" onclick="setFilter('cat', 'Carros', this)"><span>Carros</span><span class="cat-count">1</span></button>
+          <button class="cat-item" onclick="setFilter('cat', 'Espaço', this)"><span>Espaço</span><span class="cat-count">1</span></button>
+          <button class="cat-item" onclick="setFilter('cat', 'Abstrato', this)"><span>Abstrato</span><span class="cat-count">1</span></button>
         </div>
       </div>
-    </article>
 
-    <article class="card" data-category="desktop">
-      <div class="thumb">Pré-visualização 3</div>
-      <div class="info">
-        <h3>Abstract Purple</h3>
-        <div class="meta">Desktop • 3840×2160</div>
-        <div class="bottom">
-          <span class="price">2,99 €</span>
-          <a class="buy-btn" href="#" target="_blank" rel="noopener">Comprar</a>
+      <div>
+        <div class="filter-title">Cor</div>
+        <div class="color-dots">
+          <button class="dot active" style="background: linear-gradient(45deg,#334155,#94a3b8)" title="Todas" onclick="setFilter('color','all',this)"></button>
+          <button class="dot" style="background:#7c5cff" title="Roxo" onclick="setFilter('color','purple',this)"></button>
+          <button class="dot" style="background:#38bdf8" title="Azul" onclick="setFilter('color','blue',this)"></button>
+          <button class="dot" style="background:#ef4444" title="Vermelho" onclick="setFilter('color','red',this)"></button>
+          <button class="dot" style="background:#22c55e" title="Verde" onclick="setFilter('color','green',this)"></button>
+          <button class="dot" style="background:#f59e0b" title="Dourado" onclick="setFilter('color','gold',this)"></button>
         </div>
       </div>
-    </article>
-  </main>
 
-  <footer>© 2026 Zelito Store. Todos os direitos reservados.</footer>
+      <div>
+        <div class="filter-title">Tela</div>
+        <div class="pill-group">
+          <button class="pill active" onclick="setFilter('orient','all',this)">Todas</button>
+          <button class="pill" onclick="setFilter('orient','desktop',this)">Deitada</button>
+          <button class="pill" onclick="setFilter('orient','mobile',this)">Vertical</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER GALLERY -->
+    <main class="center">
+      <div class="center-header">
+        <div>
+          <h1>Explorar</h1>
+          <p id="resultCount">6 itens na galeria</p>
+        </div>
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Procurar por nome..." oninput="renderGrid()" />
+          <button class="btn-ghost" onclick="resetFilters()">Limpar</button>
+        </div>
+      </div>
+
+      <section class="grid" id="grid"></section>
+    </main>
+
+    <!-- RIGHT INSPECTOR -->
+    <aside class="inspector">
+      <div class="monitor-wrap">
+        <div class="monitor">
+          <div class="monitor-screen" id="previewScreen"></div>
+        </div>
+        <div class="monitor-stand"></div>
+        <div class="monitor-tabs">
+          <button class="pill" onclick="selectMonitor(this)">Monitor 1</button>
+          <button class="pill" onclick="selectMonitor(this)">Monitor 2</button>
+          <button class="pill active" onclick="selectMonitor(this)">Todos</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="ins-title" id="insTitle">Seleciona um wallpaper</div>
+        <div class="ins-meta" id="insMeta">—</div>
+      </div>
+
+      <div class="status-row" id="insTags"></div>
+
+      <a class="btn-primary" id="insAction" href="#" target="_blank" rel="noopener">Transferir / Abrir</a>
+      <button class="btn-secondary" id="insFavBtn" onclick="toggleCurrentFav()">♡ Favoritar</button>
+
+      <div class="control-box">
+        <div class="switch-row">
+          <div>
+            <strong>Cor automática</strong>
+            <small>Destaque acompanha o wallpaper</small>
+          </div>
+          <button class="switch on" id="autoColorSwitch" onclick="toggleAutoColor(this)"></button>
+        </div>
+        <div class="switch-row">
+          <div>
+            <strong>Troca automática</strong>
+            <small>Sugestão para Windows/Lively</small>
+          </div>
+          <button class="switch" onclick="this.classList.toggle('on')"></button>
+        </div>
+      </div>
+
+      <div class="control-box slider-row">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:0.86rem;">Posição na tela</strong>
+          <button style="background:none;border:none;color:var(--muted);font-size:0.75rem;cursor:pointer;" onclick="resetPosition()">Redefinir</button>
+        </div>
+        <div>
+          <label><span>Horizontal</span><span id="posXVal">50%</span></label>
+          <input type="range" id="posX" min="0" max="100" value="50" oninput="updatePosition()" />
+        </div>
+        <div>
+          <label><span>Vertical</span><span id="posYVal">50%</span></label>
+          <input type="range" id="posY" min="0" max="100" value="50" oninput="updatePosition()" />
+        </div>
+      </div>
+    </aside>
+  </div>
 
   <script>
-    function filterCards(category, btn) {
-      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.card').forEach(card => {
-        const cats = card.dataset.category;
-        card.style.display = (category === 'all' || cats.includes(category)) ? 'flex' : 'none';
-      });
-    }
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js');
-    }
-
-    let deferredPrompt;
-    const installBtn = document.getElementById('installBtn');
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      installBtn.style.display = 'inline-block';
-    });
-
-    installBtn.addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') installBtn.style.display = 'none';
-      deferredPrompt = null;
-    });
-  </script>
-</body>
-</html>
+    const ITEMS = [
+      {
+        id: 1,
+        title: "Neon Shadow 4K",
+        cat: "Anime",
+        type: "video",
+        orient: "desktop",
+        color: "purple",
+        accent: "#7c5cff",
+        vip: false,
+        res: "3840×2160 • Animado",
+        bg: "linear-gradient(135deg, #1a1033, #4c1d95, #0f172a)",
+        link: "#"
+      },
+      {
+        id: 2,
+        title: "Cyber Drift GT",
+        cat: "Carros",
+        type: "image",
+        orient: "desktop",
+        color: "red",
+        accent: "#ef4444",
+        vip: true,
+        price: "2,99 €",
+        res: "Pack Setup + 4K",
+        bg: "linear-gradient(135deg, #1f0a0d, #991b1b, #090a0f)",
+        link: "#"
+      },
+      {
+        id: 3,
+        title: "Deep Space OLED",
+        cat: "Espaço",
+        type: "image",
+        orient: "desktop",
+        color: "blue",
+        accent: "#38bdf8",
+        vip: false,
+        res: "3840×2160 • OLED",
+        bg: "linear-gradient(135deg, #020617, #0c4a6e, #020617)",
+        link: "#"
+      },
+      {
+        id: 4,
+        title: "Crimson Blade",
+        cat: "Anime",
+        type: "video",
+        orient: "desktop",
+        color: "red",
+        accent: "#f43f5e",
+        vip: true,
+        price: "3,49 €",
+        res: "Loop MP4 + Ícones",
+        bg: "linear-gradient(135deg, #09090b, #be123c, #18181b)",
+        link: "#"
+      },
+      {
+        id: 5,
+        title: "Emerald Pulse",
+        cat: "Jogos",
+        type: "image",
+        orient: "desktop",
+        color: "green",
+        accent: "#22c55e",
+        vip: false,
+        res: "3840×2160 •
