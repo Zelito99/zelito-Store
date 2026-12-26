@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0c10" />
-  <title>Zelito Store | Wallpapers &amp; Setup Windows</title>
+  <title>Zelito Store | Painel Windows</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
@@ -33,7 +33,6 @@
       flex-direction: column;
     }
 
-    /* TOPBAR */
     .topbar {
       height: 62px;
       padding: 0 20px;
@@ -51,7 +50,6 @@
       gap: 10px;
       font-weight: 800;
       font-size: 1.05rem;
-      letter-spacing: 0.4px;
       white-space: nowrap;
     }
     .brand-badge {
@@ -88,7 +86,6 @@
     .nav button.active { background: #fff; color: #090a0f; }
 
     #installBtn {
-      display: none;
       background: var(--green);
       color: #052e16;
       border: none;
@@ -100,15 +97,13 @@
       white-space: nowrap;
     }
 
-    /* MAIN 3-COLUMN LAYOUT */
     .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: 230px 1fr 310px;
+      grid-template-columns: 230px 1fr 320px;
       overflow: hidden;
     }
 
-    /* LEFT SIDEBAR */
     .sidebar {
       background: var(--surface);
       border-right: 1px solid var(--border);
@@ -126,11 +121,7 @@
       font-weight: 700;
       margin-bottom: 10px;
     }
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
     .pill {
       background: var(--surface-2);
       color: var(--muted);
@@ -145,11 +136,7 @@
     .pill:hover { color: var(--text); }
     .pill.active { background: #fff; color: #090a0f; border-color: #fff; }
 
-    .cat-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .cat-list { display: flex; flex-direction: column; gap: 4px; }
     .cat-item {
       display: flex;
       align-items: center;
@@ -168,11 +155,7 @@
     .cat-item.active { background: var(--accent-soft); color: #fff; font-weight: 600; }
     .cat-count { font-size: 0.76rem; opacity: 0.75; }
 
-    .color-dots {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .color-dots { display: flex; gap: 8px; flex-wrap: wrap; }
     .dot {
       width: 22px;
       height: 22px;
@@ -183,7 +166,6 @@
     }
     .dot.active { border-color: #fff; transform: scale(1.12); }
 
-    /* CENTER GALLERY */
     .center {
       padding: 20px;
       overflow-y: auto;
@@ -200,11 +182,7 @@
     }
     .center-header h1 { font-size: 1.55rem; font-weight: 800; }
     .center-header p { font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
-    .search-bar {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .search-bar { display: flex; gap: 8px; align-items: center; }
     .search-bar input {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -248,13 +226,12 @@
     .card-bg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: flex;
       align-items: flex-end;
       padding: 10px;
       font-weight: 700;
       font-size: 0.86rem;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
     .badge {
       position: absolute;
@@ -265,7 +242,7 @@
       font-size: 0.7rem;
       font-weight: 700;
       backdrop-filter: blur(8px);
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.65);
       color: #fff;
     }
     .badge.vip { background: var(--vip); color: #111; }
@@ -285,9 +262,8 @@
       justify-content: center;
       font-size: 0.9rem;
     }
-    .fav-btn.active { color: #f43f5e; background: rgba(0, 0, 0, 0.8); }
+    .fav-btn.active { color: #f43f5e; background: rgba(0, 0, 0, 0.85); }
 
-    /* RIGHT INSPECTOR PANEL */
     .inspector {
       background: var(--surface);
       border-left: 1px solid var(--border);
@@ -295,14 +271,9 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
-    .monitor-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
+    .monitor-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .monitor {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -326,12 +297,7 @@
       border-radius: 0 0 6px 6px;
       margin-top: -10px;
     }
-    .monitor-tabs {
-      display: flex;
-      gap: 6px;
-      width: 100%;
-      justify-content: center;
-    }
+    .monitor-tabs { display: flex; gap: 6px; width: 100%; justify-content: center; }
     .monitor-tabs .pill { padding: 5px 10px; font-size: 0.78rem; }
 
     .ins-title { font-size: 1.15rem; font-weight: 800; }
@@ -386,6 +352,37 @@
       flex-direction: column;
       gap: 10px;
     }
+    .hex-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hex-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: ui-monospace, monospace;
+    }
+    .hex-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .copy-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .switch-row {
       display: flex;
       align-items: center;
@@ -427,7 +424,32 @@
     }
     .slider-row input[type="range"] { width: 100%; accent-color: var(--accent); }
 
-    /* RESPONSIVE */
+    /* MODAL */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 420px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal h2 { font-size: 1.15rem; }
+    .modal ol { padding-left: 20px; color: var(--muted); font-size: 0.9rem; display: flex; flex-direction: column; gap: 6px; }
+
     @media (max-width: 1024px) {
       body { height: auto; overflow: auto; }
       .workspace { grid-template-columns: 1fr; overflow: visible; }
@@ -449,11 +471,10 @@
       <button onclick="setNav(this, 'free')">Grátis</button>
       <button onclick="setNav(this, 'fav')">Favoritos</button>
     </nav>
-    <button id="installBtn">💻 Instalar App PC</button>
+    <button id="installBtn" onclick="handleInstallClick()">💻 Instalar no Windows</button>
   </header>
 
   <div class="workspace">
-    <!-- LEFT SIDEBAR -->
     <aside class="sidebar">
       <div>
         <div class="filter-title">Tipo</div>
@@ -466,19 +487,12 @@
 
       <div>
         <div class="filter-title">Categorias</div>
-        <div class="cat-list" id="catFilters">
-          <button class="cat-item active" onclick="setFilter('cat', 'all', this)"><span>Todas</span><span class="cat-count" id="countAll">6</span></button>
-          <button class="cat-item" onclick="setFilter('cat', 'Anime', this)"><span>Anime</span><span class="cat-count">2</span></button>
-          <button class="cat-item" onclick="setFilter('cat', 'Jogos', this)"><span>Jogos</span><span class="cat-count">1</span></button>
-          <button class="cat-item" onclick="setFilter('cat', 'Carros', this)"><span>Carros</span><span class="cat-count">1</span></button>
-          <button class="cat-item" onclick="setFilter('cat', 'Espaço', this)"><span>Espaço</span><span class="cat-count">1</span></button>
-          <button class="cat-item" onclick="setFilter('cat', 'Abstrato', this)"><span>Abstrato</span><span class="cat-count">1</span></button>
-        </div>
+        <div class="cat-list" id="catFilters"></div>
       </div>
 
       <div>
         <div class="filter-title">Cor</div>
-        <div class="color-dots">
+        <div class="color-dots" id="colorFilters">
           <button class="dot active" style="background: linear-gradient(45deg,#334155,#94a3b8)" title="Todas" onclick="setFilter('color','all',this)"></button>
           <button class="dot" style="background:#7c5cff" title="Roxo" onclick="setFilter('color','purple',this)"></button>
           <button class="dot" style="background:#38bdf8" title="Azul" onclick="setFilter('color','blue',this)"></button>
@@ -490,7 +504,7 @@
 
       <div>
         <div class="filter-title">Tela</div>
-        <div class="pill-group">
+        <div class="pill-group" id="orientFilters">
           <button class="pill active" onclick="setFilter('orient','all',this)">Todas</button>
           <button class="pill" onclick="setFilter('orient','desktop',this)">Deitada</button>
           <button class="pill" onclick="setFilter('orient','mobile',this)">Vertical</button>
@@ -498,23 +512,20 @@
       </div>
     </aside>
 
-    <!-- CENTER GALLERY -->
     <main class="center">
       <div class="center-header">
         <div>
-          <h1>Explorar</h1>
-          <p id="resultCount">6 itens na galeria</p>
+          <h1 id="pageTitle">Explorar</h1>
+          <p id="resultCount">0 itens na galeria</p>
         </div>
         <div class="search-bar">
           <input type="text" id="searchInput" placeholder="Procurar por nome..." oninput="renderGrid()" />
           <button class="btn-ghost" onclick="resetFilters()">Limpar</button>
         </div>
       </div>
-
       <section class="grid" id="grid"></section>
     </main>
 
-    <!-- RIGHT INSPECTOR -->
     <aside class="inspector">
       <div class="monitor-wrap">
         <div class="monitor">
@@ -529,29 +540,33 @@
       </div>
 
       <div>
-        <div class="ins-title" id="insTitle">Seleciona um wallpaper</div>
+        <div class="ins-title" id="insTitle">—</div>
         <div class="ins-meta" id="insMeta">—</div>
       </div>
 
       <div class="status-row" id="insTags"></div>
 
-      <a class="btn-primary" id="insAction" href="#" target="_blank" rel="noopener">Transferir / Abrir</a>
+      <a class="btn-primary" id="insAction" href="#" target="_blank" rel="noopener">Transferir</a>
       <button class="btn-secondary" id="insFavBtn" onclick="toggleCurrentFav()">♡ Favoritar</button>
+
+      <div class="control-box">
+        <div class="hex-row">
+          <div class="hex-chip">
+            <span class="hex-swatch" id="hexSwatch"></span>
+            <span id="hexText">#7C5CFF</span>
+          </div>
+          <button class="copy-btn" id="copyHexBtn" onclick="copyHex()">Copiar HEX</button>
+        </div>
+        <small style="color:var(--muted);font-size:0.74rem;">Cola em Definições → Personalização → Cores no Windows 10/11.</small>
+      </div>
 
       <div class="control-box">
         <div class="switch-row">
           <div>
             <strong>Cor automática</strong>
-            <small>Destaque acompanha o wallpaper</small>
+            <small>Painel acompanha o wallpaper</small>
           </div>
           <button class="switch on" id="autoColorSwitch" onclick="toggleAutoColor(this)"></button>
-        </div>
-        <div class="switch-row">
-          <div>
-            <strong>Troca automática</strong>
-            <small>Sugestão para Windows/Lively</small>
-          </div>
-          <button class="switch" onclick="this.classList.toggle('on')"></button>
         </div>
       </div>
 
@@ -572,69 +587,229 @@
     </aside>
   </div>
 
+  <!-- MODAL DE AJUDA PARA INSTALAÇÃO -->
+  <div class="modal-backdrop" id="installModal" onclick="closeInstallModal(event)">
+    <div class="modal">
+      <h2>Instalar no Windows 10 / 11</h2>
+      <ol>
+        <li>Abre este site no <strong>Google Chrome</strong> ou <strong>Microsoft Edge</strong>.</li>
+        <li>Clica no ícone de <strong>Instalar aplicação</strong> no lado direito da barra de endereço.</li>
+        <li>Ou vai ao menu (<strong>⋮</strong> ou <strong>⋯</strong>) → <strong>Aplicações</strong> / <strong>Guardar e partilhar</strong> → <strong>Instalar Zelito Store</strong>.</li>
+      </ol>
+      <button class="btn-primary" onclick="document.getElementById('installModal').classList.remove('open')">Percebido</button>
+    </div>
+  </div>
+
   <script>
     const ITEMS = [
-      {
-        id: 1,
-        title: "Neon Shadow 4K",
-        cat: "Anime",
-        type: "video",
-        orient: "desktop",
-        color: "purple",
-        accent: "#7c5cff",
-        vip: false,
-        res: "3840×2160 • Animado",
-        bg: "linear-gradient(135deg, #1a1033, #4c1d95, #0f172a)",
-        link: "#"
-      },
-      {
-        id: 2,
-        title: "Cyber Drift GT",
-        cat: "Carros",
-        type: "image",
-        orient: "desktop",
-        color: "red",
-        accent: "#ef4444",
-        vip: true,
-        price: "2,99 €",
-        res: "Pack Setup + 4K",
-        bg: "linear-gradient(135deg, #1f0a0d, #991b1b, #090a0f)",
-        link: "#"
-      },
-      {
-        id: 3,
-        title: "Deep Space OLED",
-        cat: "Espaço",
-        type: "image",
-        orient: "desktop",
-        color: "blue",
-        accent: "#38bdf8",
-        vip: false,
-        res: "3840×2160 • OLED",
-        bg: "linear-gradient(135deg, #020617, #0c4a6e, #020617)",
-        link: "#"
-      },
-      {
-        id: 4,
-        title: "Crimson Blade",
-        cat: "Anime",
-        type: "video",
-        orient: "desktop",
-        color: "red",
-        accent: "#f43f5e",
-        vip: true,
-        price: "3,49 €",
-        res: "Loop MP4 + Ícones",
-        bg: "linear-gradient(135deg, #09090b, #be123c, #18181b)",
-        link: "#"
-      },
-      {
-        id: 5,
-        title: "Emerald Pulse",
-        cat: "Jogos",
-        type: "image",
-        orient: "desktop",
-        color: "green",
-        accent: "#22c55e",
-        vip: false,
-        res: "3840×2160 •
+      { id: 1, title: "Neon Shadow 4K", cat: "Anime", type: "video", orient: "desktop", color: "purple", accent: "#7c5cff", vip: false, res: "3840×2160 • Animado", bg: "linear-gradient(135deg, #1a1033, #4c1d95, #0f172a)", link: "#" },
+      { id: 2, title: "Cyber Drift GT", cat: "Carros", type: "image", orient: "desktop", color: "red", accent: "#ef4444", vip: true, price: "2,99 €", res: "Pack Setup + 4K", bg: "linear-gradient(135deg, #1f0a0d, #991b1b, #090a0f)", link: "#" },
+      { id: 3, title: "Deep Space OLED", cat: "Espaço", type: "image", orient: "desktop", color: "blue", accent: "#38bdf8", vip: false, res: "3840×2160 • OLED", bg: "linear-gradient(135deg, #020617, #0c4a6e, #020617)", link: "#" },
+      { id: 4, title: "Crimson Blade", cat: "Anime", type: "video", orient: "desktop", color: "red", accent: "#f43f5e", vip: true, price: "3,49 €", res: "Loop MP4 + Ícones", bg: "linear-gradient(135deg, #09090b, #be123c, #18181b)", link: "#" },
+      { id: 5, title: "Emerald Pulse", cat: "Jogos", type: "image", orient: "desktop", color: "green", accent: "#22c55e", vip: false, res: "3840×2160 • Imagem", bg: "linear-gradient(135deg, #052e16, #15803d, #0b0d12)", link: "#" },
+      { id: 6, title: "Gold Minimal Mobile", cat: "Abstrato", type: "image", orient: "mobile", color: "gold", accent: "#f59e0b", vip: true, price: "1,99 €", res: "Vertical 4K • VIP", bg: "linear-gradient(135deg, #1c1917, #b45309, #090a0f)", link: "#" }
+    ];
+
+    let state = {
+      type: "all",
+      cat: "all",
+      color: "all",
+      orient: "all",
+      nav: "all",
+      selectedId: ITEMS[0].id,
+      autoColor: true,
+      favs: JSON.parse(localStorage.getItem("zelito_favs") || "[]")
+    };
+
+    function saveFavs() {
+      localStorage.setItem("zelito_favs", JSON.stringify(state.favs));
+    }
+
+    function renderCategories() {
+      const counts = { Todas: ITEMS.length };
+      ITEMS.forEach(i => { counts[i.cat] = (counts[i.cat] || 0) + 1; });
+      const el = document.getElementById("catFilters");
+      el.innerHTML = Object.entries(counts).map(([name, count]) => {
+        const val = name === "Todas" ? "all" : name;
+        const active = state.cat === val ? "active" : "";
+        return `<button class="cat-item ${active}" onclick="setFilter('cat','${val}',this)"><span>${name}</span><span class="cat-count">${count}</span></button>`;
+      }).join("");
+    }
+
+    function setNav(btn, mode) {
+      document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.nav = mode;
+      const titles = { all: "Explorar", vip: "Conteúdo VIP", free: "Grátis", fav: "Os teus Favoritos" };
+      document.getElementById("pageTitle").textContent = titles[mode] || "Explorar";
+      renderGrid();
+    }
+
+    function setFilter(key, val, btn) {
+      state[key] = val;
+      btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderGrid();
+    }
+
+    function resetFilters() {
+      state.type = state.cat = state.color = state.orient = state.nav = "all";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("pageTitle").textContent = "Explorar";
+      document.querySelectorAll(".sidebar .active, .nav button.active").forEach(el => el.classList.remove("active"));
+      document.querySelector("#typeFilters .pill").classList.add("active");
+      document.querySelector("#orientFilters .pill").classList.add("active");
+      document.querySelector("#colorFilters .dot").classList.add("active");
+      document.querySelectorAll(".nav button")[1].classList.add("active");
+      renderCategories();
+      renderGrid();
+    }
+
+    function toggleFav(id, e) {
+      if (e) e.stopPropagation();
+      const idx = state.favs.indexOf(id);
+      if (idx > -1) state.favs.splice(idx, 1);
+      else state.favs.push(id);
+      saveFavs();
+      renderGrid();
+      updateInspector();
+    }
+
+    function toggleCurrentFav() {
+      toggleFav(state.selectedId);
+    }
+
+    function renderGrid() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = ITEMS.filter(item => {
+        if (state.nav === "vip" && !item.vip) return false;
+        if (state.nav === "free" && item.vip) return false;
+        if (state.nav === "fav" && !state.favs.includes(item.id)) return false;
+        if (state.type !== "all" && item.type !== state.type) return false;
+        if (state.cat !== "all" && item.cat !== state.cat) return false;
+        if (state.color !== "all" && item.color !== state.color) return false;
+        if (state.orient !== "all" && item.orient !== state.orient) return false;
+        if (q && !item.title.toLowerCase().includes(q) && !item.cat.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById("resultCount").textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'itens'} na galeria`;
+      const grid = document.getElementById("grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1;padding:20px 0;">Nenhum resultado encontrado com estes filtros.</p>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(item => {
+        const isFav = state.favs.includes(item.id);
+        const isSel = state.selectedId === item.id;
+        return `
+          <article class="card ${isSel ? 'selected' : ''}" onclick="selectItem(${item.id})">
+            <div class="card-bg" style="background: ${item.bg};">${item.title}</div>
+            <span class="badge ${item.vip ? 'vip' : ''}">${item.vip ? 'VIP' : (item.type === 'video' ? 'Animado' : 'Grátis')}</span>
+            <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(${item.id}, event)">${isFav ? '♥' : '♡'}</button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectItem(id) {
+      state.selectedId = id;
+      renderGrid();
+      updateInspector();
+    }
+
+    function updateInspector() {
+      const item = ITEMS.find(i => i.id === state.selectedId) || ITEMS[0];
+      const screen = document.getElementById("previewScreen");
+      screen.style.background = item.bg;
+      document.getElementById("insTitle").textContent = item.title;
+      document.getElementById("insMeta").textContent = `${item.cat} • ${item.res}`;
+
+      const tags = document.getElementById("insTags");
+      tags.innerHTML = item.vip
+        ? `<span class="tag vip">👑 VIP • ${item.price}</span><span class="tag">${item.orient === 'mobile' ? 'Vertical' : 'Desktop'}</span>`
+        : `<span class="tag green">Grátis</span><span class="tag">${item.orient === 'mobile' ? 'Vertical' : 'Desktop'}</span>`;
+
+      const action = document.getElementById("insAction");
+      action.href = item.link;
+      action.className = item.vip ? "btn-primary vip" : "btn-primary";
+      action.textContent = item.vip ? `👑 Desbloquear VIP (${item.price})` : "⬇ Transferir grátis";
+
+      const isFav = state.favs.includes(item.id);
+      document.getElementById("insFavBtn").textContent = isFav ? "♥ Nos Favoritos" : "♡ Favoritar";
+
+      document.getElementById("hexSwatch").style.background = item.accent;
+      document.getElementById("hexText").textContent = item.accent.toUpperCase();
+
+      if (state.autoColor) {
+        document.documentElement.style.setProperty("--accent", item.accent);
+      }
+    }
+
+    function copyHex() {
+      const hex = document.getElementById("hexText").textContent;
+      navigator.clipboard.writeText(hex).then(() => {
+        const btn = document.getElementById("copyHexBtn");
+        btn.textContent = "Copiado!";
+        setTimeout(() => { btn.textContent = "Copiar HEX"; }, 1200);
+      });
+    }
+
+    function toggleAutoColor(btn) {
+      btn.classList.toggle("on");
+      state.autoColor = btn.classList.contains("on");
+      if (state.autoColor) updateInspector();
+    }
+
+    function selectMonitor(btn) {
+      btn.parentElement.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function updatePosition() {
+      const x = document.getElementById("posX").value;
+      const y = document.getElementById("posY").value;
+      document.getElementById("posXVal").textContent = `${x}%`;
+      document.getElementById("posYVal").textContent = `${y}%`;
+      document.getElementById("previewScreen").style.backgroundPosition = `${x}% ${y}%`;
+    }
+
+    function resetPosition() {
+      document.getElementById("posX").value = 50;
+      document.getElementById("posY").value = 50;
+      updatePosition();
+    }
+
+    // PWA INSTALL (Windows 10 e 11)
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    async function handleInstallClick() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        document.getElementById("installModal").classList.add("open");
+      }
+    }
+
+    function closeInstallModal(e) {
+      if (e.target.id === "installModal") {
+        e.target.classList.remove("open");
+      }
+    }
+
+    renderCategories();
+    renderGrid();
+    updateInspector();
+  </script>
+</body>
+</html>
