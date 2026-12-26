@@ -1,0 +1,22 @@
+{
+  "name": "Zelito Store - Wallpapers",
+  "short_name": "Zelito Store",
+  "description": "Wallpapers minimalistas em 4K e OLED para PC e telemóvel",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#7c5cff",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "https://img.icons8.com/fluency/192/paint-palette.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://img.icons8.com/fluency/512/paint-palette.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
